@@ -1,43 +1,51 @@
-# #185 Movie Booking System - Advanced
+# 185-movie-booking-system - Movie Booking System
 
-A complete offline demo cinema: pick a movie, date, theatre and showtime, choose seats on an interactive seat map, see exact price math, book, and cancel to free the seats. Part of Boss's 280-project plan (Advanced #153-200).
+Real Node.js backend for movies, theatres, shows and seat booking with conflict checks. Express serves the frontend from `public/`
+and a REST API backed by a JSON file store (`data.json`, auto-created with
+seed data on first start). Sample seed data is demo data only; bookings made
+through the API are stored locally in `data.json`, no real payment is taken.
 
 Built by MITHAIGHAR TOUFIQ
 
 ## How to run
 
-Double-click `index.html`. It works fully offline from `file://` - no server, no internet, no build step.
+```bash
+npm install
+npm start
+```
 
-## Demo honesty
+Then open http://localhost:3000 in your browser.
+Set a different port with the `PORT` environment variable, for example
+`PORT=4000 npm start`.
 
-- All 6 movie titles are **fictional sample films**, and the 4 theatres, showtimes, ratings and seat availability are sample data.
-- A confirmed booking is **not a real ticket**. Nothing is charged, no email or SMS is sent, and the booking exists only in this browser.
-- The form asks you to tick a box confirming you understand it is a demo before booking.
-- Sample "already booked" seats are generated deterministically from the show ID, so the same show always shows the same map. Your own bookings are stored on top of that.
+## API endpoints
 
-## Features
+- GET /health
+- GET /api/movies (filters: language, genre, q)
+- GET /api/movies/:id
+- POST /api/movies
+- PUT /api/movies/:id
+- DELETE /api/movies/:id
+- GET /api/theatres
+- GET /api/shows (filters: movieId, theatreId, date)
+- GET /api/shows/:id
+- GET /api/shows/:id/seats
+- GET /api/bookings (filters: showId, status)
+- POST /api/bookings (seats like D5, rows A-J, columns 1-14; 409 if a seat is taken)
+- DELETE /api/bookings/:id (cancels and frees seats)
 
-- 6 sample movies (Telugu, Hindi, Tamil, English) with genre, duration, certificate and sample audience rating; search by title and filter by language or genre.
-- Date picker for today plus the next 4 days; shows that have already started today are disabled.
-- 4 sample theatres (Hyderabad, Anantapur/Tadipatri, Bengaluru, Chennai) with per-seat surcharges; showtimes grouped by theatre with format (2D / 3D / Large Screen) and live seats-left count.
-- Interactive seat map: 10 rows (A-J) x 14 seats with a centre aisle, screen indicator, legend, and three categories - Silver rows A-C Rs. 180, Gold rows D-G Rs. 260, Platinum rows H-J Rs. 380.
-- Seat selection with a 10-seat maximum, booked seats disabled, selected seats highlighted, and a clear message when the limit is hit.
-- Transparent price math in INR: category price plus theatre surcharge (Rs. 0/40/80) plus format add-on (3D Rs. 50, Large Screen Rs. 100), convenience fee Rs. 30 per seat, GST 18 percent on the fee only, grand total with a per-category bill breakdown.
-- Booking form validation: full name, 10-digit Indian mobile starting 6-9, email format, demo confirmation checkbox. A final clash check re-verifies seats are still free before confirming.
-- Unique booking ID (MOV-XXXXXX), confirmation panel, My bookings history with active / cancelled status, header stats.
-- Cancelling a booking frees its seats on the map immediately and shows a full demo refund note.
-- All user text is HTML-escaped before rendering.
-- Persistence in `localStorage`, guarded with try/catch for `file://` and private mode (in-memory fallback).
+Validation errors return HTTP 400, missing records return 404, and conflicts
+(duplicate records, sold-out tiers, taken seats, fully booked rooms) return 409.
 
-## Architecture
+## Example requests
 
-- `index.html` - layout, inline SVG film-strip logo, no external assets.
-- `style.css` - dark cinema theme (charcoal, crimson, gold), responsive single column under 980px, horizontally scrollable seat map on small screens.
-- `script.js` - vanilla JavaScript, no libraries. Pure helpers (`seatPrice`, `priceBreakdown`, `validateBooking`, `sampleBookedSeats`) are separated from DOM code and exposed as `window.App185` for automated checks.
+```bash
+curl http://localhost:3000/api/movies
+curl -X POST http://localhost:3000/api/bookings -H "Content-Type: application/json" -d '{"showId":1,"seats":["D5","D6"],"customerName":"Toufiq","email":"toufiq@example.com"}'
+```
 
-## Honest limits
+## Notes
 
-- No real shows, payment gateway, e-ticket, QR code or entry scanning - this is a front-end demo of the booking flow, seat map and math.
-- Seat availability is shared only within this browser; another device will not see your bookings.
-- Showtimes repeat the same daily template for 5 days; there is no real schedule feed.
-- Clearing browser data deletes bookings and frees every seat you held.
+- Data is stored in `data.json` next to `server.js`. Delete that file to reset
+  back to the seed data. It is listed in `.gitignore`, along with `node_modules`.
+- The frontend in `public/` is the original project UI.

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#185 Movie Booking System - Advanced</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4" fill="#1c1c22" stroke="#d4a017" stroke-width="2.4"/><path d="M13 10v28M35 10v28M5 18h8M5 30h8M35 18h8M35 30h8" stroke="#d4a017" stroke-width="2.2"/><polygon points="21,19 21,29 30,24" fill="#e63946"/></svg>
+    <div>
+      <h1>Movie Booking System</h1>
+      <p class="sub">Project #185 | Advanced | Demo cinema</p>
+    </div>
+  </div>
+  <div class="head-stats" aria-label="Booking statistics">
+    <div><strong id="statMovies">0</strong><span>Movies</span></div>
+    <div><strong id="statBookings">0</strong><span>My bookings</span></div>
+    <div><strong id="statSeats">0</strong><span>Seats held</span></div>
+    <div><strong id="statSpent">Rs. 0</strong><span>Demo total</span></div>
+  </div>
+</header>
+
+<div class="banner"><strong>Demo only:</strong> movie titles, theatres, showtimes and seat availability are sample data. Bookings stay in this browser - no real ticket is issued and nothing is charged.</div>
+
+<main class="layout">
+  <aside class="col-side">
+    <section class="panel">
+      <h2>1. Pick a movie</h2>
+      <label class="fld">Search title
+        <input id="search" type="search" placeholder="e.g. monsoon, city">
+      </label>
+      <div class="row2">
+        <label class="fld">Language
+          <select id="filterLanguage"><option value="">All languages</option></select>
+        </label>
+        <label class="fld">Genre
+          <select id="filterGenre"><option value="">All genres</option></select>
+        </label>
+      </div>
+      <p id="resultCount" class="muted small" role="status"></p>
+      <div id="movieList" class="movie-list"></div>
+      <p id="movieEmpty" class="muted small" hidden>No movie matches that search.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>My bookings (demo)</h2><span class="pill" id="bookingCount">0 active</span></div>
+      <div id="bookingList"></div>
+      <p id="bookingEmpty" class="muted small">No bookings yet. Pick a show and seats to make a demo booking.</p>
+    </section>
+  </aside>
+
+  <section class="col-main">
+    <section class="panel">
+      <p class="kicker" id="mKicker">Now showing (sample)</p>
+      <h2 id="mTitle">Select a movie</h2>
+      <p id="mMeta" class="muted small"></p>
+      <p id="mSynopsis" class="desc"></p>
+
+      <h3>2. Pick a date</h3>
+      <div id="dateRow" class="date-row" role="radiogroup" aria-label="Show dates"></div>
+
+      <h3>3. Pick theatre and showtime</h3>
+      <div id="showList"></div>
+      <p id="showEmpty" class="muted small" hidden>No shows for this movie on the selected date. Try another date.</p>
+    </section>
+
+    <section class="panel" id="seatPanel">
+      <div class="panel-head wrap">
+        <h2>4. Choose seats</h2>
+        <span class="pill" id="showSummary">No show selected</span>
+      </div>
+      <div class="screen-wrap">
+        <div class="screen">SCREEN THIS WAY</div>
+      </div>
+      <div class="legend">
+        <span><i class="sw available"></i>Available</span>
+        <span><i class="sw selected"></i>Selected</span>
+        <span><i class="sw booked"></i>Booked</span>
+        <span class="muted">Silver rows A-C | Gold rows D-G | Platinum rows H-J</span>
+      </div>
+      <div id="seatMap" class="seat-map" aria-label="Seat map"></div>
+      <p id="seatMsg" class="msg" role="status"></p>
+
+      <div class="bill" id="bill"></div>
+
+      <h3>5. Your details</h3>
+      <form id="bookingForm" novalidate>
+        <div class="row2">
+          <label class="fld">Full name *
+            <input id="fName" type="text" maxlength="60" placeholder="e.g. Toufiq Mithaighar" autocomplete="name">
+          </label>
+          <label class="fld">Mobile (10 digits) *
+            <input id="fMobile" type="tel" maxlength="10" inputmode="numeric" placeholder="98XXXXXXXX" autocomplete="tel">
+          </label>
+        </div>
+        <label class="fld">Email *
+          <input id="fEmail" type="email" maxlength="80" placeholder="you@example.com" autocomplete="email">
+        </label>
+        <label class="chk"><input id="fAgree" type="checkbox"> I understand this is a demo booking. No real ticket, no payment.</label>
+        <p id="formError" class="msg error" role="alert"></p>
+        <button type="submit" class="btn wide" id="btnBook">Select seats to continue</button>
+      </form>
+      <div id="confirmBox" class="confirm" hidden></div>
+    </section>
+
+    <section class="panel">
+      <h2>How demo pricing works</h2>
+      <ul class="plain">
+        <li>Silver (rows A-C) Rs. 180, Gold (rows D-G) Rs. 260, Platinum (rows H-J) Rs. 380, plus a theatre surcharge of Rs. 0, Rs. 40 or Rs. 80 per seat.</li>
+        <li>3D shows add Rs. 50 per seat. Large-screen shows add Rs. 100 per seat.</li>
+        <li>Convenience fee Rs. 30 per seat, plus GST at 18 percent on the fee only.</li>
+        <li>Maximum 10 seats per booking. Cancelling a demo booking frees the seats immediately and shows a full demo refund.</li>
+      </ul>
+    </section>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>Movie Booking System - Project #185 - Advanced - Demo only, nothing is charged</span>
+  <span class="credit">Built by MITHAIGHAR TOUFIQ</span>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
